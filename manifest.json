@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "DDYS豆瓣桥接助手",
+  "version": "1.0.0",
+  "description": "在豆瓣电影页面检测ddys.io资源，记录观影历史到本地",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://movie.douban.com/*",
+    "https://ddys.io/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://movie.douban.com/subject/*",
+        "https://movie.douban.com/explore*",
+        "https://movie.douban.com/tv/*",
+        "https://movie.douban.com/chart*",
+        "https://movie.douban.com/review/best/*",
+        "https://movie.douban.com/mine*"
+      ],
+      "js": [
+        "shared/toast.min.js",
+        "content/db-manager.min.js",
+        "content/douban-inject.min.js"
+      ],
+      "css": ["content/styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background/service-worker.min.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["https://movie.douban.com/*"]
+    }
+  ]
+}

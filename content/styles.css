@@ -1,0 +1,52 @@
+/**
+ * DDYS 豆瓣桥样式
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* DDYS 资源链接样式 */
+.ddys-resource-link {
+  font-family: 'Inter', sans-serif;
+}
+
+.ddys-resource-link a {
+  cursor: pointer;
+}
+
+.ddys-resource-link a:active {
+  transform: translateY(-1px) !important;
+}
+
+/* 消息提示样式 */
+.ddys-toast {
+  font-family: 'Inter', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* 已观看指示器样式 */
+.ddys-watched-indicator {
+  font-family: 'Inter', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 加载动画 */
+.ddys-loading {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: ddys-spin 0.6s linear infinite;
+}
+
+@keyframes ddys-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 平滑过渡效果 */
+* {
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
